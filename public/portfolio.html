@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verity AI — Software & AI Learning Platform</title>
+  <meta name="description" content="Profile of Verity AI — Full-Stack & AI Builder crafting fast, accessible, and interactive educational web applications." />
+  <link rel="stylesheet" href="./portfolio.css?v=2" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Verity AI Home">
+        <span class="brand-mark">VA</span>
+        <span class="brand-name">Verity AI</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="../index.html" class="nav-link">Verity AI App</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          class="mark-q-btn"
+          id="markQuestionsBtn"
+          type="button"
+          title="View bookmarked questions"
+        >
+          <svg class="mark-q-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Mark Question</span>
+          <span class="mark-q-count" id="markQuestionsCount">0</span>
+        </button>
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle Dark / Light mode"
+        >
+          <span class="theme-icon-dark" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-light" aria-hidden="true">&#9790;</span>
+        </button>
+        <button
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-pills">
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Available for projects &amp; developer roles
+            </div>
+            <div class="streak-pill" id="heroStreakPill" title="Consecutive days you visited">
+              <span aria-hidden="true">&#128293;</span>
+              <span id="heroStreakText">1 Day Streak</span>
+            </div>
+          </div>
+          <h1 class="hero-title">
+            Building <span class="gradient-text">thoughtful web apps</span> &amp; practical AI tools.
+          </h1>
+          <p class="hero-subtitle">
+            Hi, we’re <strong>Verity AI</strong> — a full-stack &amp; AI project focused on clean interfaces,
+            reliable backend architecture, and interactive learning experiences that actually teach.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-value">Full-Stack</span>
+              <span class="meta-label">React · Next.js · Node</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">AI Systems</span>
+              <span class="meta-label">Gemini API · Structured Outputs</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">UI Craft</span>
+              <span class="meta-label">Accessible &amp; Responsive</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Developer profile summary">
+          <div class="code-card">
+            <div class="code-card-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="code-filename">profile.json</span>
+            </div>
+            <pre class="code-block"><code>{
+  <span class="key">"name"</span>: <span class="str">"Verity AI"</span>,
+  <span class="key">"role"</span>: <span class="str">"Full-Stack &amp; AI Developer"</span>,
+  <span class="key">"location"</span>: <span class="str">"India"</span>,
+  <span class="key">"focus"</span>: [
+    <span class="str">"Interactive Web Apps"</span>,
+    <span class="str">"LLM Workflows &amp; Guardrails"</span>,
+    <span class="str">"Clean System Design"</span>
+  ],
+  <span class="key">"currentlyExploring"</span>: <span class="str">"AI Learning Tools"</span>,
+  <span class="key">"openToCollaborate"</span>: <span class="bool">true</span>
+}</code></pre>
+          </div>
+
+          <div class="streak-card" aria-label="Daily visit streak">
+            <div class="streak-card-top">
+              <div>
+                <span class="streak-kicker">Everyday Consistency</span>
+                <h2 class="streak-count">&#128293; <span id="streakDaysValue">1</span> Day Streak</h2>
+              </div>
+              <div class="streak-best">
+                <span>Best: <strong id="streakBestValue">1</strong>d</span>
+                <span>Total: <strong id="streakTotalValue">1</strong>d</span>
+              </div>
+            </div>
+            <div class="streak-week" id="streakWeekGrid" aria-label="Last 7 days activity"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / About</span>
+          <h2 class="section-title">Turning complex ideas into fast, usable software.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>
+              I enjoy working across the entire stack — from designing crisp, responsive user interfaces
+              to building secure API proxies and state-driven backend logic. Whether it’s a hackathon
+              prototype or a production web app, I care deeply about speed, clarity, and edge-case reliability.
+            </p>
+            <p>
+              Recently, I’ve been building AI-assisted learning applications with strict guardrails,
+              structured model outputs, and intuitive UX so users learn actively instead of just reading static answers.
+            </p>
+          </div>
+
+          <div class="about-highlights reveal">
+            <div class="highlight-card">
+              <h3>Frontend Precision</h3>
+              <p>Semantic HTML, modern CSS layouts, keyboard accessibility, and smooth micro-interactions.</p>
+            </div>
+            <div class="highlight-card">
+              <h3>Backend &amp; Security</h3>
+              <p>Serverless API proxies, hidden credentials, input validation, and clean state machines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 / Skills</span>
+          <h2 class="section-title">Tools &amp; technologies I build with.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3>Frontend</h3>
+            <p class="skill-desc">Interfaces that feel responsive and effortless on every screen.</p>
+            <ul class="tag-list">
+              <li>HTML5 &amp; CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Next.js</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Backend &amp; APIs</h3>
+            <p class="skill-desc">Reliable server routes, data validation, and clean architecture.</p>
+            <ul class="tag-list">
+              <li>Node.js</li>
+              <li>Next.js API Routes</li>
+              <li>REST APIs</li>
+              <li>Python</li>
+              <li>PostgreSQL</li>
+              <li>Auth &amp; Security</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>AI &amp; Cloud</h3>
+            <p class="skill-desc">Practical AI integrations deployed on modern serverless platforms.</p>
+            <ul class="tag-list">
+              <li>Gemini API</li>
+              <li>Prompt Engineering</li>
+              <li>JSON Schema Outputs</li>
+              <li>Vercel</li>
+              <li>Git &amp; GitHub</li>
+              <li>Linux / CLI</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header projects-header reveal">
+          <div>
+            <span class="section-kicker">03 / Projects</span>
+            <h2 class="section-title">Selected work &amp; experiments.</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="ai">AI / ML</button>
+            <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
+            <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card reveal" data-category="ai fullstack">
+            <div class="project-visual visual-indigo">
+              <span class="project-badge">Featured · AI Tutor</span>
+              <div class="visual-mock">
+                <code>[3, 8, 12, 17, 23, 31, 38]</code>
+                <span>Turns: 1/4 · Hints: 1/3</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>Verity AI — Teach, Don’t Tell</h3>
+              <p>
+                An interactive Socratic Binary Search tutor powered by Gemini structured JSON outputs,
+                server-side 3-hint guardrails, English voice output, and prompt-injection protection.
+              </p>
+              <ul class="tag-list compact">
+                <li>Express</li>
+                <li>Gemini API</li>
+                <li>TypeScript</li>
+                <li>Web Speech</li>
+              </ul>
+              <div class="project-links">
+                <a href="../index.html" class="text-link">Open Verity AI &rarr;</a>
+                <a href="https://github.com/" target="_blank" rel="noreferrer" class="text-link">GitHub &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="fullstack">
+            <div class="project-visual visual-emerald">
+              <span class="project-badge">Full-Stack</span>
+              <div class="visual-mock">
+                <code>POST /api/tasks/sync</code>
+                <span>99.9% Uptime · Edge Ready</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>DevFlow — Sprint &amp; Task Tracker</h3>
+              <p>
+                A lightweight project workspace with keyboard-first task capture, status filters,
+                and real-time progress summaries built for small engineering teams.
+              </p>
+              <ul class="tag-list compact">
+                <li>React</li>
+                <li>Node.js</li>
+                <li>PostgreSQL</li>
+                <li>Tailwind</li>
+              </ul>
+              <div class="project-links">
+                <a href="#contact" class="text-link">Case Study &rarr;</a>
+                <a href="https://github.com/" target="_blank" rel="noreferrer" class="text-link">GitHub &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="frontend">
+            <div class="project-visual visual-amber">
+              <span class="project-badge">Frontend</span>
+              <div class="visual-mock">
+                <code>O(log n) · Step Visualizer</code>
+                <span>60 FPS Animations</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>AlgoLens — Algorithm Step Explorer</h3>
+              <p>
+                An interactive visualizer for Binary Search, sorting, and pointer movement with
+                step-by-step playback controls and complexity breakdowns.
+              </p>
+              <ul class="tag-list compact">
+                <li>JavaScript</li>
+                <li>CSS Grid</li>
+                <li>Accessibility</li>
+              </ul>
+              <div class="project-links">
+                <a href="../index.html" class="text-link">Live Demo &rarr;</a>
+                <a href="https://github.com/" target="_blank" rel="noreferrer" class="text-link">GitHub &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey / Timeline Section -->
+    <section class="section section-alt" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 / Journey</span>
+          <h2 class="section-title">Experience &amp; milestones.</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-date">2026 — Present (1st Semester)</div>
+            <div class="timeline-content">
+              <h3>College First Semester &amp; Hackathon Builder</h3>
+              <p>
+                Currently in my 1st semester of college after joining in 2026. Building
+                full-stack web apps, practicing Data Structures &amp; Algorithms (such as
+                Binary Search), and shipping AI-powered learning tools like Verity AI.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-date">2026</div>
+            <div class="timeline-content">
+              <h3>Joined College &amp; Started Web + AI Journey</h3>
+              <p>
+                Started my tech journey upon joining college in 2026—learning HTML, CSS,
+                JavaScript/TypeScript, Express backends, and structured Gemini AI workflows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-kicker">05 / Contact</span>
+          <h2 class="section-title">Let’s build something great together.</h2>
+          <p class="contact-copy">
+            Have an exciting project, hackathon idea, or developer opportunity? Drop a message
+            and I’ll get back to you promptly.
+          </p>
+
+          <div class="contact-actions">
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn" data-email="hello@verityai.dev">
+              Copy Email: hello@verityai.dev
+            </button>
+          </div>
+
+          <div class="social-links" aria-label="Social links">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="social-pill">GitHub</a>
+            <a href="https://linkedin.com/" target="_blank" rel="noreferrer" class="social-pill">LinkedIn</a>
+            <a href="https://x.com/" target="_blank" rel="noreferrer" class="social-pill">X / Twitter</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="nameInput">Your Name</label>
+            <input id="nameInput" name="name" type="text" placeholder="Alex Rivera" required />
+          </div>
+          <div class="field">
+            <label for="emailInput">Email Address</label>
+            <input id="emailInput" name="email" type="email" placeholder="alex@example.com" required />
+          </div>
+          <div class="field">
+            <label for="messageInput">Message</label>
+            <textarea id="messageInput" name="message" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear"></span> Verity AI. Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#top" class="text-link">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Marked Questions Modal -->
+  <dialog id="markedQuestionsModal" class="bookmark-modal" aria-labelledby="markedModalTitle">
+    <div class="bookmark-modal-card">
+      <div class="bookmark-modal-head">
+        <div>
+          <span class="section-kicker">Saved From Verity AI</span>
+          <h2 id="markedModalTitle">Marked Questions</h2>
+        </div>
+        <button id="closeMarkedModalBtn" type="button" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="markedQuestionsList" class="bookmark-modal-body"></div>
+    </div>
+  </dialog>
+
+  <script src="./portfolio.js?v=2" defer></script>
+</body>
+</html>

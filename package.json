@@ -1,0 +1,25 @@
+{
+  "name": "ai-learning-companion-binary-search",
+  "version": "1.0.0",
+  "description": "Verity AI — Teach, Don't Tell: Socratic Binary Search tutor with strict server-enforced rules and Gemini structured outputs.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.ts",
+    "build": "tsc --noEmit",
+    "start": "node server.ts",
+    "test": "node --test tests/tutor.test.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

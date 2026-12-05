@@ -50,18 +50,26 @@ export function createApp(customEngine?: TutorEngine) {
     next();
   });
 
+  const sendHtmlSafe = (res: express.Response, filePath: string) => {
+    if (!fs.existsSync(filePath)) {
+      res.status(404).send("Page not found");
+      return;
+    }
+    res.sendFile(filePath);
+  };
+
   // Open portfolio.html first on http://localhost:3000/
   app.get(["/", "/portfolio.html"], (_req, res) => {
-    res.sendFile(path.join(ROOT_DIR, "public", "portfolio.html"));
+    sendHtmlSafe(res, path.join(ROOT_DIR, "public", "portfolio.html"));
   });
 
   // Open Verity AI tutor app from portfolio links, /verity.html, or /index.html
   app.get(["/verity.html", "/tutor"], (_req, res) => {
-    res.sendFile(path.join(ROOT_DIR, "public", "verity.html"));
+    sendHtmlSafe(res, path.join(ROOT_DIR, "public", "verity.html"));
   });
 
   app.get("/index.html", (_req, res) => {
-    res.sendFile(path.join(ROOT_DIR, "index.html"));
+    sendHtmlSafe(res, path.join(ROOT_DIR, "index.html"));
   });
 
   app.use("/public", express.static(path.join(ROOT_DIR, "public"), staticOptions));

@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { createApp } from "../server.js";
+import { createApp } from "../src/createApp.js";
 
 let app: ReturnType<typeof createApp> | null = null;
 

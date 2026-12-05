@@ -7,10 +7,6 @@
   },
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/portfolio.html"
-    },
-    {
       "source": "/api/(.*)",
       "destination": "/api/index"
     }

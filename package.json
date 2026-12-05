@@ -4,9 +4,9 @@
   "description": "Verity AI — Teach, Don't Tell: Socratic Binary Search tutor with strict server-enforced rules and Gemini structured outputs.",
   "type": "module",
   "scripts": {
-    "dev": "npm run build && node --watch dist/start.js",
+    "dev": "npm run build && node --watch dist/cli.js",
     "build": "tsc",
-    "start": "npm run build && node dist/start.js",
+    "start": "npm run build && node dist/cli.js",
     "test": "tsc && node --test dist/tests/tutor.test.js"
   },
   "engines": {

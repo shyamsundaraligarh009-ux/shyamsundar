@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { IncomingMessage, ServerResponse } from "node:http";
 import { Socket } from "node:net";
 import test from "node:test";
-import { createApp } from "../server.js";
+import { createApp } from "../src/createApp.js";
 import type { AIProviderFn, ModelTutorOutput } from "../src/geminiClient.js";
 import { TutorEngine } from "../src/tutorEngine.js";
 

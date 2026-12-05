@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
-import { signSessionState, TutorEngine } from "./src/tutorEngine.js";
+import { signSessionState, TutorEngine } from "./tutorEngine.js";
 
 const ROOT_DIR = fs.existsSync(path.join(process.cwd(), "index.html"))
   ? process.cwd()

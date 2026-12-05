@@ -27,6 +27,7 @@ const dismissWelcomeBtn = document.getElementById("dismissWelcomeBtn");
 const API_BASE = window.location.protocol === "file:" ? "http://localhost:3000" : "";
 
 let sessionId = null;
+let sessionToken = null;
 let isBusy = false;
 let runEnded = false;
 let useLocalBrowserEngine = false;
@@ -1228,6 +1229,7 @@ async function startNewRun() {
     }
 
     sessionId = data.sessionId;
+    sessionToken = data.sessionToken || null;
     conversationFeed.innerHTML = "";
     appendMessage("tutor", WELCOME_TEXT);
     renderSummary(null, null);
@@ -1268,6 +1270,7 @@ async function submitTurn({ message, showSolution = false }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sessionId,
+          sessionToken,
           message,
           showSolution
         })
@@ -1278,6 +1281,9 @@ async function submitTurn({ message, showSolution = false }) {
         throw new Error(data.error || "Request failed.");
       }
       sessionId = data.sessionId;
+      if (data.sessionToken) {
+        sessionToken = data.sessionToken;
+      }
       if (data.isFallback) {
         providerStatus.textContent = "API Connected (Fallback AI)";
         providerStatus.className = "provider-pill fallback";

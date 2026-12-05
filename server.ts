@@ -2,14 +2,11 @@ import "dotenv/config";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { TutorEngine } from "./src/tutorEngine.ts";
+import { signSessionState, TutorEngine } from "./src/tutorEngine.js";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = fs.existsSync(path.join(__dirname, "index.html"))
-  ? __dirname
-  : process.cwd();
+const ROOT_DIR = fs.existsSync(path.join(process.cwd(), "index.html"))
+  ? process.cwd()
+  : path.resolve(process.cwd(), "..");
 
 export interface BookmarkedQuestion {
   id: string;
@@ -117,6 +114,7 @@ export function createApp(customEngine?: TutorEngine) {
     const session = engine.resetSession(sessionId);
     res.json({
       sessionId: session.sessionId,
+      sessionToken: signSessionState(session),
       state: {
         turnCount: session.turnCount,
         maxTurns: 4,
@@ -134,6 +132,8 @@ export function createApp(customEngine?: TutorEngine) {
       const result = await engine.handleTurn({
         sessionId:
           typeof body.sessionId === "string" ? body.sessionId : undefined,
+        sessionToken:
+          typeof body.sessionToken === "string" ? body.sessionToken : undefined,
         message: typeof body.message === "string" ? body.message : "",
         showSolution: Boolean(body.showSolution)
       });
@@ -146,19 +146,4 @@ export function createApp(customEngine?: TutorEngine) {
   });
 
   return app;
-}
-
-const isDirectRun =
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
-
-if (isDirectRun) {
-  const port = Number(process.env.PORT || 3000);
-  const host = process.env.HOST || "0.0.0.0";
-  const app = createApp();
-  app.listen(port, host, () => {
-    console.log(
-      `Verity AI server running at http://localhost:${port}`
-    );
-  });
 }

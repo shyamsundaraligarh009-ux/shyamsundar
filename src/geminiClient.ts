@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { CONCEPT_CARD_TEXT } from "./conceptCard.ts";
+import { CONCEPT_CARD_TEXT } from "./conceptCard.js";
 
 export type Classification =
   | "correct"

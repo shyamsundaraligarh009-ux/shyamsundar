@@ -3,12 +3,12 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "rootDir": ".",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
     "types": ["node"]
   },
-  "include": ["server.ts", "api/**/*.ts", "src/**/*.ts", "tests/**/*.ts"]
+  "include": ["server.ts", "start.ts", "src/**/*.ts", "tests/**/*.ts"]
 }

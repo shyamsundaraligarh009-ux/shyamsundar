@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { IncomingMessage, ServerResponse } from "node:http";
 import { Socket } from "node:net";
 import test from "node:test";
-import { createApp } from "../server.ts";
-import type { AIProviderFn, ModelTutorOutput } from "../src/geminiClient.ts";
-import { TutorEngine } from "../src/tutorEngine.ts";
+import { createApp } from "../server.js";
+import type { AIProviderFn, ModelTutorOutput } from "../src/geminiClient.js";
+import { TutorEngine } from "../src/tutorEngine.js";
 
 const CORRECT_TRACE =
   "Start with low = 0 and high = 8. Iteration 1: mid = 4, array[4] = 23 < 31, so low = 5. Iteration 2: mid = 6, array[6] = 38 > 31, so high = 5. Iteration 3: mid = 5, array[5] = 31. Found at index 5 after 3 middle elements inspected.";
@@ -452,4 +452,32 @@ test("12. Show Answer works even after run ended (all hints finished)", async ()
   });
   assert.equal(ans.action, "reveal_solution");
   assert.equal(ans.workedSolution?.length, 3);
+});
+
+test("13. Stateless sessionToken restores multi-turn progress across serverless cold starts", async () => {
+  const provider = mockProvider(() => ({
+    classification: "incorrect",
+    action: "give_hint_1",
+    misconception: "Incomplete.",
+    tutorReply: "Hint.",
+    runEnded: false,
+    understandingSummary: null
+  }));
+
+  const instanceA = new TutorEngine(provider);
+  const turn1 = await instanceA.handleTurn({ message: "4" });
+  assert.equal(turn1.state.turnCount, 1);
+  assert.equal(turn1.state.hintsUsed, 1);
+  assert.ok(turn1.sessionToken);
+
+  // Fresh TutorEngine instance simulates a completely separate serverless container
+  const instanceB = new TutorEngine(provider);
+  const turn2 = await instanceB.handleTurn({
+    sessionId: turn1.sessionId,
+    sessionToken: turn1.sessionToken,
+    message: "6"
+  });
+  assert.equal(turn2.state.turnCount, 2);
+  assert.equal(turn2.state.hintsUsed, 2);
+  assert.equal(turn2.action, "give_hint_2");
 });

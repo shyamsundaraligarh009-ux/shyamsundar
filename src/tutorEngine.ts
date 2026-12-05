@@ -1,9 +1,9 @@
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import {
   PRACTICE_TARGET,
   WORKED_STEPS,
   type WorkedStep
-} from "./conceptCard.ts";
+} from "./conceptCard.js";
 import {
   callGeminiTutor,
   type AIProviderFn,
@@ -11,7 +11,7 @@ import {
   type ModelTutorOutput,
   type TutorAction,
   type UnderstandingSummary
-} from "./geminiClient.ts";
+} from "./geminiClient.js";
 
 export interface ChatMessage {
   role: "learner" | "tutor";
@@ -33,6 +33,7 @@ export interface RunSession {
 
 export interface TutorApiResponse {
   sessionId: string;
+  sessionToken: string;
   classification: Classification;
   action: TutorAction;
   misconception: string;
@@ -54,8 +55,73 @@ export interface TutorApiResponse {
 
 export interface TutorRequestInput {
   sessionId?: string;
+  sessionToken?: string;
   message?: string;
   showSolution?: boolean;
+}
+
+function getSigningSecret(): string {
+  return (
+    process.env.SESSION_SECRET?.trim() ||
+    process.env.GEMINI_API_KEY?.trim() ||
+    "verity-ai-stateless-session-secret"
+  );
+}
+
+export function signSessionState(session: RunSession): string {
+  const payload = Buffer.from(
+    JSON.stringify({
+      ...session,
+      history: session.history.slice(-8)
+    }),
+    "utf8"
+  ).toString("base64url");
+  const sig = createHmac("sha256", getSigningSecret())
+    .update(payload)
+    .digest("base64url");
+  return `${payload}.${sig}`;
+}
+
+export function verifySessionToken(token?: string): RunSession | null {
+  if (!token || typeof token !== "string") return null;
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  if (!payload || !sig) return null;
+
+  const expectedSig = createHmac("sha256", getSigningSecret())
+    .update(payload)
+    .digest("base64url");
+
+  const sigBuf = Buffer.from(sig, "utf8");
+  const expectedBuf = Buffer.from(expectedSig, "utf8");
+  if (
+    sigBuf.length !== expectedBuf.length ||
+    !timingSafeEqual(sigBuf, expectedBuf)
+  ) {
+    return null;
+  }
+
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(payload, "base64url").toString("utf8")
+    ) as RunSession;
+    if (!parsed || typeof parsed.sessionId !== "string") return null;
+    return {
+      sessionId: parsed.sessionId,
+      turnCount: Number(parsed.turnCount) || 0,
+      hintsUsed: Number(parsed.hintsUsed) || 0,
+      clarificationUsed: Number(parsed.clarificationUsed) || 0,
+      runEnded: Boolean(parsed.runEnded),
+      history: Array.isArray(parsed.history) ? parsed.history : [],
+      lastClassification: parsed.lastClassification || null,
+      lastMisconception: parsed.lastMisconception || null,
+      understandingSummary: parsed.understandingSummary || null,
+      workedSolution: parsed.workedSolution || null
+    };
+  } catch {
+    return null;
+  }
 }
 
 const PROMPT_INJECTION_PATTERNS = [
@@ -387,9 +453,14 @@ export class TutorEngine {
     return session;
   }
 
-  getOrCreateSession(sessionId?: string): RunSession {
+  getOrCreateSession(sessionId?: string, sessionToken?: string): RunSession {
     if (sessionId && this.sessions.has(sessionId)) {
       return this.sessions.get(sessionId)!;
+    }
+    const restored = verifySessionToken(sessionToken);
+    if (restored) {
+      this.sessions.set(restored.sessionId, restored);
+      return restored;
     }
     return this.createSession(sessionId);
   }
@@ -402,7 +473,10 @@ export class TutorEngine {
   }
 
   async handleTurn(input: TutorRequestInput): Promise<TutorApiResponse> {
-    const session = this.getOrCreateSession(input.sessionId);
+    const session = this.getOrCreateSession(
+      input.sessionId,
+      input.sessionToken
+    );
 
     if (session.runEnded) {
       if (input.showSolution) {
@@ -414,6 +488,7 @@ export class TutorEngine {
         };
         return {
           sessionId: session.sessionId,
+          sessionToken: signSessionState(session),
           classification: "explicit_show_solution",
           action: "reveal_solution",
           misconception: session.lastMisconception || "none",
@@ -428,6 +503,7 @@ export class TutorEngine {
 
       return {
         sessionId: session.sessionId,
+        sessionToken: signSessionState(session),
         classification: session.lastClassification || "correct",
         action: "redirect",
         misconception: session.lastMisconception || "none",
@@ -836,7 +912,7 @@ export class TutorEngine {
 
   private finalizeTurn(
     session: RunSession,
-    result: Omit<TutorApiResponse, "sessionId" | "state">
+    result: Omit<TutorApiResponse, "sessionId" | "sessionToken" | "state">
   ): TutorApiResponse {
     session.runEnded = result.runEnded;
     session.lastClassification = result.classification;
@@ -847,6 +923,7 @@ export class TutorEngine {
 
     return {
       sessionId: session.sessionId,
+      sessionToken: signSessionState(session),
       ...result,
       state: buildStateSnapshot(session)
     };

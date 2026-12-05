@@ -1,20 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist-public",
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/portfolio.html"
-    },
-    {
-      "source": "/index.html",
-      "destination": "/verity.html"
-    },
-    {
-      "source": "/tutor",
-      "destination": "/verity.html"
-    },
     {
       "source": "/api/(.*)",
       "destination": "/api/index"

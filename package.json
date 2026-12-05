@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run build && node --watch dist/start.js",
-    "build": "tsc && node scripts/prepare-static.mjs",
+    "build": "tsc",
     "start": "npm run build && node dist/start.js",
     "test": "tsc && node --test dist/tests/tutor.test.js"
   },
@@ -15,11 +15,11 @@
   "dependencies": {
     "@google/genai": "^1.0.0",
     "dotenv": "^16.4.7",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "typescript": "^5.7.2"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
-    "@types/node": "^22.10.0",
-    "typescript": "^5.7.2"
+    "@types/node": "^22.10.0"
   }
 }

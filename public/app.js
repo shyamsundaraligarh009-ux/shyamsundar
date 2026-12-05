@@ -1389,7 +1389,7 @@ function initBookmarkButton() {
     title: "Binary Search — Target 31",
     arrayText: "[3, 8, 12, 17, 23, 31, 38, 42, 56]",
     target: 31,
-    url: "../index.html"
+    url: "./verity.html"
   };
 
   const isInitiallySaved = readBookmarks().some((q) => q && q.id === QUESTION_ID);

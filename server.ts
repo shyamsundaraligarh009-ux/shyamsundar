@@ -55,8 +55,12 @@ export function createApp(customEngine?: TutorEngine) {
     res.sendFile(path.join(ROOT_DIR, "public", "portfolio.html"));
   });
 
-  // Open Verity AI tutor app from portfolio links or /index.html
-  app.get(["/index.html", "/tutor"], (_req, res) => {
+  // Open Verity AI tutor app from portfolio links, /verity.html, or /index.html
+  app.get(["/verity.html", "/tutor"], (_req, res) => {
+    res.sendFile(path.join(ROOT_DIR, "public", "verity.html"));
+  });
+
+  app.get("/index.html", (_req, res) => {
     res.sendFile(path.join(ROOT_DIR, "index.html"));
   });
 

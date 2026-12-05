@@ -340,12 +340,12 @@ function renderMarkedQuestionsUI() {
         title: "Binary Search — Target 31",
         arrayText: "[3, 8, 12, 17, 23, 31, 38, 42, 56]",
         target: 31,
-        url: "../index.html"
+        url: "./verity.html"
       });
     });
 
     const openLink = document.createElement("a");
-    openLink.href = "../index.html";
+    openLink.href = "./verity.html";
     openLink.className = "btn btn-primary btn-xs";
     openLink.textContent = "Open Verity AI \u2192";
 
@@ -373,7 +373,7 @@ function renderMarkedQuestionsUI() {
     actions.className = "marked-item-actions";
 
     const openBtn = document.createElement("a");
-    openBtn.href = q.url || "../index.html";
+    openBtn.href = q.url === "../index.html" || !q.url ? "./verity.html" : q.url;
     openBtn.className = "btn btn-primary btn-xs";
     openBtn.textContent = "Open \u2192";
 

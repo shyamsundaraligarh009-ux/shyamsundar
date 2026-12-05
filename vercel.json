@@ -1,11 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/index.ts": {
-      "includeFiles": "{index.html,public/**}"
-    }
-  },
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
   "rewrites": [
+    {
+      "source": "/tutor",
+      "destination": "/verity.html"
+    },
     {
       "source": "/api/(.*)",
       "destination": "/api/index"

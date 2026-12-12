@@ -82,3 +82,4 @@ Double-click [index.html](./index.html) (or open it in Chrome via `File -> Open 
 - **Fallback Evaluator Scope:** When `GEMINI_API_KEY` is missing or a provider/quota error occurs, the backend switches to a clearly labeled `[Fallback Evaluator]` powered by deterministic pattern matching rather than semantic LLM grading.
 # yam
 # yam
+# praveen

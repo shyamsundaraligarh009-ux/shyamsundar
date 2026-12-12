@@ -80,3 +80,4 @@ Double-click [index.html](./index.html) (or open it in Chrome via `File -> Open 
 
 - **In-Memory Session Store:** Active runs are stored in memory inside `TutorEngine` and reset if the server restarts. For multi-instance horizontal scaling, replace the `Map` with Redis or signed cookies.
 - **Fallback Evaluator Scope:** When `GEMINI_API_KEY` is missing or a provider/quota error occurs, the backend switches to a clearly labeled `[Fallback Evaluator]` powered by deterministic pattern matching rather than semantic LLM grading.
+# yam
